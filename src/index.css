@@ -62,18 +62,44 @@ body {
 @keyframes stageEnter {
   0% {
     opacity: 0;
-    transform: translate3d(0, 26px, 0) scale(0.985);
-    filter: blur(4px);
+    transform: translate3d(0, 22px, 0) scale(0.985);
   }
   100% {
     opacity: 1;
     transform: translate3d(0, 0, 0) scale(1);
-    filter: blur(0px);
   }
 }
 
 .animate-stage-enter {
-  animation: stageEnter 680ms var(--ease-fluid) both;
+  animation: stageEnter 560ms var(--ease-fluid) both;
+}
+
+@keyframes floatFlower {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(-1.5deg);
+  }
+  50% {
+    transform: translate3d(0, -12px, 0) rotate(1.8deg);
+  }
+}
+
+.animate-float-flower {
+  animation: floatFlower 4.2s ease-in-out infinite;
+}
+
+@keyframes flowerBob {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(-4deg);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0) rotate(4deg);
+  }
+}
+
+.animate-flower-bob {
+  animation: flowerBob 3.6s ease-in-out infinite;
 }
 
 /* Gentle breathing float for fox & floral artwork */
@@ -83,12 +109,12 @@ body {
     transform: translate3d(0, 0, 0) rotate(0deg);
   }
   50% {
-    transform: translate3d(0, -8px, 0) rotate(0.6deg);
+    transform: translate3d(0, -9px, 0) rotate(0.8deg);
   }
 }
 
 .animate-float-gentle {
-  animation: floatGentle 4.8s ease-in-out infinite;
+  animation: floatGentle 4.4s ease-in-out infinite;
 }
 
 /* Pop-bounce when the year increments */

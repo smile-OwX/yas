@@ -186,49 +186,61 @@ export function StageCoeur({
             </g>
           )}
 
-          {/* Colorful blossoms in blue, green, orange, and red around the heart */}
+          {/* Drawn cartoon flowers floating gently around the heart */}
           {isDone && (
             <g aria-hidden="true">
-              {/* Top-left blue blossom + green leaves */}
-              <g transform="translate(52, 54)">
+              {/* Top-left blue drawn flower */}
+              <g transform="translate(46, 52)">
                 <g className="animate-bloom-in" style={{ animationDelay: '80ms' }}>
-                  <path d="M-4 6 Q-20 -10 -24 2 Q-12 12 -4 6" fill="#16A34A" />
-                  <path d="M6 -6 Q16 -22 24 -10 Q14 0 6 -6" fill="#22C55E" />
-                  <circle cx="0" cy="-7" r="6.5" fill="#3B82F6" />
-                  <circle cx="7" cy="0" r="6.5" fill="#60A5FA" />
-                  <circle cx="0" cy="7" r="6.5" fill="#2563EB" />
-                  <circle cx="-7" cy="0" r="6.5" fill="#60A5FA" />
-                  <circle cx="0" cy="0" r="3.8" fill="#FDBA74" />
+                  <g className="animate-flower-bob" style={{ transformBox: 'fill-box', transformOrigin: 'center' }}>
+                    <path d="M-8 10 Q-26 2 -22 16 Q-10 20 -8 10" fill="#22C55E" stroke="#14532D" strokeWidth="1.8" />
+                    <circle cx="0" cy="-10" r="8" fill="#3B82F6" stroke="#1E3A8A" strokeWidth="1.8" />
+                    <circle cx="9.5" cy="-3" r="8" fill="#60A5FA" stroke="#1E3A8A" strokeWidth="1.8" />
+                    <circle cx="6" cy="8.5" r="8" fill="#3B82F6" stroke="#1E3A8A" strokeWidth="1.8" />
+                    <circle cx="-6" cy="8.5" r="8" fill="#60A5FA" stroke="#1E3A8A" strokeWidth="1.8" />
+                    <circle cx="-9.5" cy="-3" r="8" fill="#3B82F6" stroke="#1E3A8A" strokeWidth="1.8" />
+                    <circle cx="0" cy="0" r="5.5" fill="#FACC15" stroke="#854D0E" strokeWidth="1.6" />
+                  </g>
                 </g>
               </g>
-              {/* Top-right orange blossom + green leaves */}
-              <g transform="translate(270, 58)">
+              {/* Top-right orange drawn flower */}
+              <g transform="translate(276, 56)">
                 <g className="animate-bloom-in" style={{ animationDelay: '200ms' }}>
-                  <path d="M4 4 Q20 -12 26 0 Q14 10 4 4" fill="#16A34A" />
-                  <path d="M-4 -6 Q-14 -20 -22 -10 Q-12 0 -4 -6" fill="#22C55E" />
-                  <circle cx="0" cy="-6.5" r="6" fill="#EA580C" />
-                  <circle cx="6.5" cy="0" r="6" fill="#FB923C" />
-                  <circle cx="0" cy="6.5" r="6" fill="#EA580C" />
-                  <circle cx="-6.5" cy="0" r="6" fill="#FDBA74" />
-                  <circle cx="0" cy="0" r="3.4" fill="#FFF7ED" />
+                  <g className="animate-flower-bob" style={{ transformBox: 'fill-box', transformOrigin: 'center', animationDelay: '-1.2s' }}>
+                    <path d="M8 10 Q26 2 22 16 Q10 20 8 10" fill="#22C55E" stroke="#14532D" strokeWidth="1.8" />
+                    <circle cx="0" cy="-9.5" r="7.5" fill="#F97316" stroke="#7C2D12" strokeWidth="1.8" />
+                    <circle cx="9" cy="-2.8" r="7.5" fill="#FB923C" stroke="#7C2D12" strokeWidth="1.8" />
+                    <circle cx="5.5" cy="8" r="7.5" fill="#F97316" stroke="#7C2D12" strokeWidth="1.8" />
+                    <circle cx="-5.5" cy="8" r="7.5" fill="#FB923C" stroke="#7C2D12" strokeWidth="1.8" />
+                    <circle cx="-9" cy="-2.8" r="7.5" fill="#F97316" stroke="#7C2D12" strokeWidth="1.8" />
+                    <circle cx="0" cy="0" r="5.2" fill="#FEF08A" stroke="#854D0E" strokeWidth="1.6" />
+                  </g>
                 </g>
               </g>
-              {/* Bottom-left red bud + green leaf */}
-              <g transform="translate(76, 204)">
+              {/* Bottom-left red drawn flower */}
+              <g transform="translate(68, 206)">
                 <g className="animate-bloom-in" style={{ animationDelay: '320ms' }}>
-                  <path d="M2 2 Q-18 -6 -24 10 Q-8 16 2 2" fill="#16A34A" />
-                  <circle cx="-6" cy="-7" r="5.5" fill="#DC2626" />
-                  <circle cx="-11" cy="-3" r="4" fill="#F87171" />
-                  <circle cx="-6" cy="-5" r="2" fill="#FDBA74" />
+                  <g className="animate-flower-bob" style={{ transformBox: 'fill-box', transformOrigin: 'center', animationDelay: '-0.6s' }}>
+                    <circle cx="0" cy="-7" r="6" fill="#EF4444" stroke="#7F1D1D" strokeWidth="1.6" />
+                    <circle cx="6.8" cy="-2" r="6" fill="#F87171" stroke="#7F1D1D" strokeWidth="1.6" />
+                    <circle cx="4.2" cy="6" r="6" fill="#EF4444" stroke="#7F1D1D" strokeWidth="1.6" />
+                    <circle cx="-4.2" cy="6" r="6" fill="#F87171" stroke="#7F1D1D" strokeWidth="1.6" />
+                    <circle cx="-6.8" cy="-2" r="6" fill="#EF4444" stroke="#7F1D1D" strokeWidth="1.6" />
+                    <circle cx="0" cy="0" r="4.2" fill="#FACC15" stroke="#854D0E" strokeWidth="1.4" />
+                  </g>
                 </g>
               </g>
-              {/* Bottom-right blue bud + green leaf */}
-              <g transform="translate(246, 200)">
+              {/* Bottom-right green/blue drawn flower */}
+              <g transform="translate(254, 202)">
                 <g className="animate-bloom-in" style={{ animationDelay: '420ms' }}>
-                  <path d="M-2 2 Q18 -6 24 10 Q8 16 -2 2" fill="#16A34A" />
-                  <circle cx="6" cy="-7" r="5.5" fill="#2563EB" />
-                  <circle cx="11" cy="-2" r="4" fill="#60A5FA" />
-                  <circle cx="6" cy="-5" r="2" fill="#FDE68A" />
+                  <g className="animate-flower-bob" style={{ transformBox: 'fill-box', transformOrigin: 'center', animationDelay: '-2.1s' }}>
+                    <circle cx="0" cy="-7" r="6" fill="#3B82F6" stroke="#1E3A8A" strokeWidth="1.6" />
+                    <circle cx="6.8" cy="-2" r="6" fill="#60A5FA" stroke="#1E3A8A" strokeWidth="1.6" />
+                    <circle cx="4.2" cy="6" r="6" fill="#3B82F6" stroke="#1E3A8A" strokeWidth="1.6" />
+                    <circle cx="-4.2" cy="6" r="6" fill="#60A5FA" stroke="#1E3A8A" strokeWidth="1.6" />
+                    <circle cx="-6.8" cy="-2" r="6" fill="#3B82F6" stroke="#1E3A8A" strokeWidth="1.6" />
+                    <circle cx="0" cy="0" r="4.2" fill="#FDE047" stroke="#854D0E" strokeWidth="1.4" />
+                  </g>
                 </g>
               </g>
             </g>

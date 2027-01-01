@@ -6,7 +6,7 @@ import {
   type ThemePalette,
 } from '../utils/storyLogic';
 import { buildMailtoHref, type EmailSendStatus } from '../utils/feedbackEmail';
-import foxImage from '../assets/images/little_fox_apology_1798758907539.jpg';
+import foxImage from '../assets/images/anime_fox_cute.png';
 
 const FOX_IMAGE_PATH = foxImage;
 
@@ -31,16 +31,22 @@ export function StageRenard({
       className="animate-stage-enter relative z-20 mx-auto flex w-full max-w-4xl flex-col items-center justify-center px-6 py-4 lg:flex-row lg:items-center lg:gap-10"
       aria-label="Message du petit renard"
     >
-      {/* Cute breathing fox illustration */}
-      <div className="animate-float-gentle relative mb-3 flex w-full max-w-[196px] shrink-0 items-center justify-center sm:mb-5 sm:max-w-[300px] lg:mb-0 lg:w-[44%] lg:max-w-none">
+      {/* Cute floating anime fox illustration */}
+      <div className="relative mb-3 flex w-full max-w-[210px] shrink-0 flex-col items-center justify-center sm:mb-5 sm:max-w-[300px] lg:mb-0 lg:w-[44%] lg:max-w-none">
         {!imgFailed ? (
-          <img
-            src={FOX_IMAGE_PATH}
-            alt="Un petit renard timide à l'aquarelle qui tient un petit bouquet de fleurs"
-            referrerPolicy="no-referrer"
-            onError={() => setImgFailed(true)}
-            className="watercolor-blend aspect-square w-full object-contain select-none"
-          />
+          <>
+            <img
+              src={FOX_IMAGE_PATH}
+              alt="Un joli petit renard de dessin animé qui tient une petite fleur"
+              referrerPolicy="no-referrer"
+              onError={() => setImgFailed(true)}
+              className="animate-float-gentle relative z-10 max-h-[240px] w-full object-contain select-none sm:max-h-[340px]"
+            />
+            <span
+              aria-hidden="true"
+              className="pointer-events-none mt-1 h-4 w-[58%] rounded-full bg-[#4A2512]/12 blur-md"
+            />
+          </>
         ) : (
           <div className="flex aspect-square w-full items-center justify-center rounded-full bg-amber-50/70 p-8">
             <svg viewBox="0 0 180 180" className="h-full w-full" aria-hidden="true">

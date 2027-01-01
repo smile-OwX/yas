@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { ArrowRight } from 'lucide-react';
 import type { ThemePalette } from '../utils/storyLogic';
-import bouquetImage from '../assets/images/gratitude_blossom_bouquet_1798758907794.jpg';
+import bouquetImage from '../assets/images/anime_flower_bouquet.png';
 
 const BOUQUET_IMAGE_PATH = bouquetImage;
 
@@ -18,16 +18,22 @@ export function StageMerci({ palette, onContinue }: StageMerciProps) {
       className="animate-stage-enter relative z-20 mx-auto flex w-full max-w-4xl flex-col items-center justify-center px-6 py-4 lg:flex-row lg:items-center lg:gap-12"
       aria-label="Message de remerciement"
     >
-      {/* Watercolor wildflower bouquet */}
-      <div className="animate-float-gentle relative mb-6 flex w-full max-w-[300px] shrink-0 items-center justify-center sm:max-w-[360px] lg:mb-0 lg:w-[44%] lg:max-w-none">
+      {/* Cute floating anime flower bouquet */}
+      <div className="relative mb-6 flex w-full max-w-[260px] shrink-0 flex-col items-center justify-center sm:max-w-[330px] lg:mb-0 lg:w-[44%] lg:max-w-none">
         {!imgFailed ? (
-          <img
-            src={BOUQUET_IMAGE_PATH}
-            alt="Bouquet de fleurs sauvages à l'aquarelle aux tons corail, rose et doré"
-            referrerPolicy="no-referrer"
-            onError={() => setImgFailed(true)}
-            className="watercolor-blend-soft aspect-[4/3] w-full object-contain select-none"
-          />
+          <>
+            <img
+              src={BOUQUET_IMAGE_PATH}
+              alt="Bouquet de fleurs dessiné style animé en rouge, bleu, orange et vert"
+              referrerPolicy="no-referrer"
+              onError={() => setImgFailed(true)}
+              className="animate-float-flower relative z-10 max-h-[340px] w-full object-contain select-none sm:max-h-[390px]"
+            />
+            <span
+              aria-hidden="true"
+              className="pointer-events-none mt-1 h-4 w-[52%] rounded-full bg-[#2B1922]/10 blur-md"
+            />
+          </>
         ) : (
           <div className="flex aspect-[4/3] w-full items-center justify-center rounded-3xl bg-white/60 p-8">
             <svg viewBox="0 0 180 140" className="h-full w-full" aria-hidden="true">

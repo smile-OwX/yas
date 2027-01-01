@@ -126,7 +126,7 @@ export function StageYears({
           data-testid="year-trigger"
           aria-label={
             isComplete
-              ? 'Année 2027 atteinte, cliquer pour relancer des confettis'
+              ? 'Année 2027 atteinte, cliquer pour relancer des feux d’artifice'
               : `Année ${year}. Cliquer pour passer à ${year + 1}`
           }
           className="group relative cursor-pointer select-none rounded-[2.5rem] px-8 py-6 transition-shadow duration-200 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-rose-300 active:scale-[0.97] sm:px-14 sm:py-8"
@@ -209,7 +209,7 @@ export function StageYears({
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </button>
           <p className="text-xs text-[#6C4C58]">
-            Tu peux encore cliquer sur 2027 pour relancer des confettis
+            Tu peux encore cliquer sur 2027 pour relancer des feux d’artifice
           </p>
         </div>
       )}

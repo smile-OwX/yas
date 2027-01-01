@@ -21,9 +21,13 @@ import {
 } from './utils/storyLogic';
 import {
   playBurstChord,
+  playFireworkBurst,
   playHeartBloom,
   playTransitionTone,
   playYearChime,
+  startAmbientMelody,
+  stopAmbientMelody,
+  unlockAudio,
 } from './utils/sound';
 import {
   sendFeedbackByEmail,
@@ -81,6 +85,7 @@ export default function App() {
   const [alreadyCompleted] = useState<boolean>(initialRef.current.isLockedComplete);
   const [isBursting, setIsBursting] = useState(false);
   const [soundEnabled, setSoundEnabled] = useState(true);
+  const [audioStarted, setAudioStarted] = useState(false);
   const [draft, setDraft] = useState<FeedbackDraft>(() =>
     typeof window === 'undefined' ? { selectedSuggestions: [], customNote: '' } : loadSavedDraft(),
   );
@@ -90,8 +95,36 @@ export default function App() {
 
   const canvasRef = useRef<ParticleCanvasHandle | null>(null);
   const burstTimerRef = useRef<number | null>(null);
+  const fireworkTimersRef = useRef<number[]>([]);
+  const fireworkIntervalRef = useRef<number | null>(null);
 
   const palette = getPaletteForState(stage, year);
+
+  // Start music-box loop on first user gesture when sound is enabled
+  useEffect(() => {
+    if (!soundEnabled) {
+      stopAmbientMelody();
+      return;
+    }
+    if (audioStarted) {
+      startAmbientMelody();
+    }
+    const handleFirstGesture = () => {
+      unlockAudio();
+      setAudioStarted(true);
+      startAmbientMelody();
+    };
+    window.addEventListener('pointerdown', handleFirstGesture, { once: true });
+    return () => {
+      window.removeEventListener('pointerdown', handleFirstGesture);
+    };
+  }, [soundEnabled, audioStarted]);
+
+  useEffect(() => {
+    return () => {
+      stopAmbientMelody();
+    };
+  }, []);
 
   // Sync body state for accessibility and deterministic inspection
   useEffect(() => {
@@ -121,11 +154,74 @@ export default function App() {
     }
   }, [draft]);
 
+  const clearFireworks = useCallback(() => {
+    fireworkTimersRef.current.forEach((id) => window.clearTimeout(id));
+    fireworkTimersRef.current = [];
+    if (fireworkIntervalRef.current !== null) {
+      window.clearInterval(fireworkIntervalRef.current);
+      fireworkIntervalRef.current = null;
+    }
+  }, []);
+
   useEffect(() => {
     return () => {
       if (burstTimerRef.current) window.clearTimeout(burstTimerRef.current);
+      clearFireworks();
     };
+  }, [clearFireworks]);
+
+  // Keep gentle celebratory fireworks going while the user admires 2027
+  useEffect(() => {
+    if (stage === 'years' && year >= TARGET_YEAR) {
+      const startRepeat = () => {
+        if (fireworkIntervalRef.current !== null) return;
+        fireworkIntervalRef.current = window.setInterval(() => {
+          const w = window.innerWidth;
+          const h = window.innerHeight;
+          const leftSide = Math.random() < 0.5;
+          const tx = leftSide ? w * (0.14 + Math.random() * 0.24) : w * (0.62 + Math.random() * 0.24);
+          const ty = h * (0.16 + Math.random() * 0.3);
+          canvasRef.current?.launchFirework(tx, ty);
+        }, 2800);
+      };
+      startRepeat();
+      return () => {
+        if (fireworkIntervalRef.current !== null) {
+          window.clearInterval(fireworkIntervalRef.current);
+          fireworkIntervalRef.current = null;
+        }
+      };
+    }
+    clearFireworks();
+  }, [stage, year, clearFireworks]);
+
+  const launchFireworksFinale = useCallback(() => {
+    const w = window.innerWidth;
+    const h = window.innerHeight;
+
+    // Immediate vivid twin bursts framing 2027 cleanly
+    canvasRef.current?.fireworkBurst(w * 0.24, h * 0.28, '#2563EB', '#FACC15');
+    canvasRef.current?.fireworkBurst(w * 0.76, h * 0.26, '#DC2626', '#FB923C');
+
+    const schedule: Array<{ delay: number; tx: number; ty: number }> = [
+      { delay: 360, tx: w * 0.16, ty: h * 0.42 },
+      { delay: 760, tx: w * 0.84, ty: h * 0.38 },
+      { delay: 1180, tx: w * 0.32, ty: h * 0.18 },
+      { delay: 1620, tx: w * 0.68, ty: h * 0.18 },
+      { delay: 2100, tx: w * 0.2, ty: h * 0.24 },
+    ];
+
+    schedule.forEach(({ delay, tx, ty }) => {
+      const id = window.setTimeout(() => {
+        canvasRef.current?.launchFirework(tx, ty);
+      }, delay);
+      fireworkTimersRef.current.push(id);
+    });
   }, []);
+
+  const handleFireworkBoom = useCallback(() => {
+    playFireworkBurst(soundEnabled);
+  }, [soundEnabled]);
 
   const triggerBurstHighlight = useCallback(() => {
     setIsBursting(false);
@@ -144,16 +240,19 @@ export default function App() {
         setYear(step.nextYear);
         playBurstChord(soundEnabled);
         triggerBurstHighlight();
-        canvasRef.current?.burst(originX, originY, 120, 'grand');
-        window.setTimeout(() => {
-          canvasRef.current?.centerBurst(65, 'grand');
-        }, 260);
+        canvasRef.current?.burst(originX, originY, 100, 'grand');
+        launchFireworksFinale();
         return;
       }
 
       if (year >= TARGET_YEAR) {
         playBurstChord(soundEnabled);
-        canvasRef.current?.burst(originX, originY, 55, 'grand');
+        canvasRef.current?.burst(originX, originY, 45, 'grand');
+        canvasRef.current?.fireworkBurst(
+          Math.max(90, Math.min(window.innerWidth - 90, originX + (Math.random() - 0.5) * 260)),
+          Math.max(90, window.innerHeight * (0.18 + Math.random() * 0.25)),
+        );
+        canvasRef.current?.launchFirework();
         return;
       }
 
@@ -161,7 +260,7 @@ export default function App() {
       playYearChime(step.nextYear - START_YEAR, soundEnabled);
       canvasRef.current?.burst(originX, originY, 18 + Math.floor((step.nextYear - START_YEAR) * 1.4), 'soft');
     },
-    [year, soundEnabled, triggerBurstHighlight],
+    [year, soundEnabled, triggerBurstHighlight, launchFireworksFinale],
   );
 
   const goToNextStage = useCallback(() => {
@@ -201,6 +300,21 @@ export default function App() {
     canvasRef.current?.centerBurst(64, 'grand');
   }, [soundEnabled]);
 
+  const handleToggleSound = () => {
+    setSoundEnabled((prev) => {
+      const next = !prev;
+      if (next) {
+        unlockAudio();
+        setAudioStarted(true);
+        startAmbientMelody();
+        playTransitionTone(true);
+      } else {
+        stopAmbientMelody();
+      }
+      return next;
+    });
+  };
+
   return (
     <div
       className="relative flex min-h-screen w-full flex-col justify-between overflow-hidden transition-colors duration-700 ease-out"
@@ -226,17 +340,18 @@ export default function App() {
         />
       </div>
 
-      {/* Fullscreen 2D Canvas for gentle floating petals & celebratory bursts */}
+      {/* Fullscreen 2D Canvas for floating drawn flowers, fireworks & bursts */}
       <ParticleCanvas
         ref={canvasRef}
         colors={palette.particleColors}
         ambientDensity={stage === 'coeur' ? 28 : 20}
         petalMode={stage !== 'question'}
+        onFireworkBoom={handleFireworkBoom}
       />
 
       {/* Minimal quiet header (no back button — one-time forward flow) */}
       <header className="relative z-20 flex w-full items-center justify-between px-5 pt-5 sm:px-8 sm:pt-6">
-        <div className="min-w-[40px]" aria-hidden="true" />
+        <div className="min-w-[68px]" aria-hidden="true" />
 
         <span className="font-display text-sm font-medium tracking-wide text-[#3D3342]">
           {STAGE_LABELS[stage]}
@@ -244,15 +359,21 @@ export default function App() {
 
         <button
           type="button"
-          onClick={() => setSoundEnabled((prev) => !prev)}
+          onClick={handleToggleSound}
           aria-label={soundEnabled ? 'Couper la musique douce' : 'Activer la musique douce'}
           aria-pressed={!soundEnabled}
-          className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full bg-white/65 text-[#332B38] transition-colors hover:bg-white/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-300"
+          className="inline-flex h-10 cursor-pointer items-center gap-1.5 rounded-full bg-white/75 px-3.5 text-xs font-semibold text-[#332B38] shadow-sm transition-colors hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-300"
         >
           {soundEnabled ? (
-            <Volume2 className="h-4 w-4" aria-hidden="true" />
+            <>
+              <Volume2 className="h-4 w-4 text-[#1D4ED8]" aria-hidden="true" />
+              <span>Son</span>
+            </>
           ) : (
-            <VolumeX className="h-4 w-4" aria-hidden="true" />
+            <>
+              <VolumeX className="h-4 w-4 text-[#64748B]" aria-hidden="true" />
+              <span>Muet</span>
+            </>
           )}
         </button>
       </header>

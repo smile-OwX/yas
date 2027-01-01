@@ -69,6 +69,8 @@ test('every year from 2009 to 2027 has a unique non-empty French wish', () => {
     seen.add(wish);
   }
   assert.match(getYearWish(2027), /2027/);
+  assert.match(getYearWish(2027), /retard/i);
+  assert.doesNotMatch(getYearWish(2027), /demain/i);
 });
 
 test('stage navigation steps forward and backward within bounds', () => {

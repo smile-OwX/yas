@@ -39,7 +39,7 @@ export const YEAR_WISHES: Record<number, string> = {
   2024: 'Bonne année 2024 ! Plus que quelques petits clics…',
   2025: 'Bonne année 2025 ! Encore deux clics avant l’explosion !',
   2026: 'Bonne année 2026 ! Prête ? Dernier clic pour tout faire éclater !',
-  2027: 'Bonne année 2027 ! Même si ce n’est pas encore demain, je voulais déjà te la souhaiter.',
+  2027: 'Bonne année 2027 ! Désolé pour le retard…',
 };
 
 export const BEHAVIOR_SUGGESTIONS: readonly string[] = [
