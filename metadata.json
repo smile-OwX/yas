@@ -1,0 +1,6 @@
+{
+  "name": "Bonne Année 2027",
+  "description": "Une carte interactive et fleurie de 2009 à 2027 pour souhaiter bonne année, dire merci, écouter et offrir un cœur.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

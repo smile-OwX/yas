@@ -1,0 +1,263 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+}
+
+:root {
+  color-scheme: light;
+  --ink-primary: #2b1922;
+  --ink-secondary: #5a3c48;
+  --ink-muted: #7c5b67;
+  --ease-fluid: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-sans);
+  color: var(--ink-primary);
+  background-color: #fff6ed;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.font-display {
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+/* Soft radial fade so watercolor paper blends naturally into stage canvas */
+.watercolor-blend {
+  mask-image: radial-gradient(ellipse 46% 48% at 50% 50%, black 46%, rgba(0, 0, 0, 0.55) 68%, transparent 86%);
+  -webkit-mask-image: radial-gradient(ellipse 46% 48% at 50% 50%, black 46%, rgba(0, 0, 0, 0.55) 68%, transparent 86%);
+  mix-blend-mode: multiply;
+  filter: brightness(1.045) contrast(1.07);
+}
+
+.watercolor-blend-soft {
+  mask-image: radial-gradient(ellipse 44% 46% at 50% 50%, black 42%, rgba(0, 0, 0, 0.5) 64%, transparent 82%);
+  -webkit-mask-image: radial-gradient(ellipse 44% 46% at 50% 50%, black 42%, rgba(0, 0, 0, 0.5) 64%, transparent 82%);
+  mix-blend-mode: multiply;
+  filter: brightness(1.055) contrast(1.08);
+}
+
+/* Fluid stage entrance */
+@keyframes stageEnter {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 26px, 0) scale(0.985);
+    filter: blur(4px);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+    filter: blur(0px);
+  }
+}
+
+.animate-stage-enter {
+  animation: stageEnter 680ms var(--ease-fluid) both;
+}
+
+/* Gentle breathing float for fox & floral artwork */
+@keyframes floatGentle {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(0, -8px, 0) rotate(0.6deg);
+  }
+}
+
+.animate-float-gentle {
+  animation: floatGentle 4.8s ease-in-out infinite;
+}
+
+/* Pop-bounce when the year increments */
+@keyframes yearBump {
+  0% {
+    transform: scale(0.86) translate3d(0, 8px, 0);
+    opacity: 0.65;
+  }
+  55% {
+    transform: scale(1.07) translate3d(0, -3px, 0);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1) translate3d(0, 0, 0);
+    opacity: 1;
+  }
+}
+
+.animate-year-bump {
+  animation: yearBump 320ms var(--ease-fluid) both;
+}
+
+/* Tremble anticipation as year gets close to 2027 burst */
+@keyframes tensionShakeLow {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+  25% { transform: translate3d(-2px, 1px, 0) rotate(-0.6deg); }
+  75% { transform: translate3d(2px, -1px, 0) rotate(0.6deg); }
+}
+
+@keyframes tensionShakeHigh {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg) scale(1); }
+  20% { transform: translate3d(-4px, 2px, 0) rotate(-1.4deg) scale(1.03); }
+  40% { transform: translate3d(4px, -2px, 0) rotate(1.3deg) scale(1.01); }
+  60% { transform: translate3d(-3px, -2px, 0) rotate(-1.1deg) scale(1.04); }
+  80% { transform: translate3d(3px, 2px, 0) rotate(1.4deg) scale(1.02); }
+}
+
+.animate-tension-low {
+  animation: tensionShakeLow 1.35s ease-in-out infinite;
+}
+
+.animate-tension-high {
+  animation: tensionShakeHigh 0.58s ease-in-out infinite;
+}
+
+/* Dramatic 2027 reveal burst */
+@keyframes reveal2027 {
+  0% {
+    opacity: 0;
+    transform: scale(0.32) rotate(-6deg);
+    filter: blur(8px);
+  }
+  58% {
+    opacity: 1;
+    transform: scale(1.12) rotate(1.2deg);
+    filter: blur(0px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+    filter: blur(0px);
+  }
+}
+
+.animate-reveal-2027 {
+  animation: reveal2027 820ms var(--ease-fluid) both;
+}
+
+/* Wish message swap */
+@keyframes wishFade {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-wish-fade {
+  animation: wishFade 360ms var(--ease-fluid) both;
+}
+
+/* Shockwave ring on 2027 explosion */
+@keyframes burstRing {
+  0% {
+    opacity: 0.9;
+    transform: translate(-50%, -50%) scale(0.2);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(2.8);
+  }
+}
+
+.animate-burst-ring {
+  animation: burstRing 950ms var(--ease-fluid) both;
+}
+
+/* Ambient glowing blob drift */
+@keyframes orbDriftA {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(38px, -24px, 0) scale(1.08); }
+}
+
+@keyframes orbDriftB {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(-32px, 28px, 0) scale(1.06); }
+}
+
+.animate-orb-a {
+  animation: orbDriftA 14s ease-in-out infinite;
+}
+
+.animate-orb-b {
+  animation: orbDriftB 17s ease-in-out infinite;
+}
+
+/* Soft blossom bloom around the final heart */
+@keyframes bloomIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.15) rotate(-18deg);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(1.12) rotate(4deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+.animate-bloom-in {
+  animation: bloomIn 650ms var(--ease-fluid) both;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+/* Heart pulse after finish drawing */
+@keyframes heartSoftBeat {
+  0%, 100% { transform: scale(1); }
+  14% { transform: scale(1.045); }
+  28% { transform: scale(1); }
+  42% { transform: scale(1.03); }
+  70% { transform: scale(1); }
+}
+
+.animate-heart-beat {
+  animation: heartSoftBeat 2.8s ease-in-out infinite;
+  transform-origin: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-stage-enter,
+  .animate-float-gentle,
+  .animate-year-bump,
+  .animate-tension-low,
+  .animate-tension-high,
+  .animate-reveal-2027,
+  .animate-wish-fade,
+  .animate-burst-ring,
+  .animate-orb-a,
+  .animate-orb-b,
+  .animate-bloom-in,
+  .animate-heart-beat {
+    animation: none !important;
+    transition-duration: 1ms !important;
+  }
+}
